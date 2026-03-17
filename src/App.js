@@ -1,24 +1,36 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import Users from "./pages/Users";
+import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
+import PatientDashboard from "./pages/PatientDashboard";
+import BookAppointment from "./pages/BookAppointment";
+import MyPrescriptions from "./pages/MyPrescriptions";
+import MyReports from "./pages/MyReports";
+import MyAppointments from "./pages/MyAppointments";
+import DoctorDashboard from "./pages/DoctorDashboard";
+import ReceptionistDashboard from "./pages/ReceptionistDashboard";
+import ReceptionistTVDisplay from "./pages/ReceptionistTVDisplay";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/users" element={<Users />} />
+        <Route path="/patient-dashboard" element={<PatientDashboard />} />
+        <Route path="/book-appointment" element={<BookAppointment />} />
+        <Route path="/my-appointments" element={<MyAppointments />} />
+        <Route path="/my-prescriptions" element={<MyPrescriptions />} />
+        <Route path="/my-reports" element={<MyReports />} />
+        <Route path="/doctor-dashboard" element={<DoctorDashboard />} />
+        <Route path="/receptionist-dashboard" element={<ReceptionistDashboard />} />
+        <Route path="/receptionist-tv" element={<ReceptionistTVDisplay />} />
+      </Routes>
+
+    </BrowserRouter>
   );
 }
 
